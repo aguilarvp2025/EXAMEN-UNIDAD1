@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--lang indica que el contenido está en español-->
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+        <title>Calculador</title> 
+        <link rel="icon" href="resources/imagenes/favicon.ico">
+        <link rel ="stylesheet" href="resources/styles.css">
+        <script src="resources/calculo.js" defer></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    label { display: block; margin-top: 10px; }
+    button { margin-top: 15px; padding: 8px 15px; }
+    table { margin-top: 20px; border-collapse: collapse; width: 400px; }
+    th, td { border: 1px solid #fc62c1; padding: 8px; text-align: center; }
+    th { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+  <header>
+          <title>Calculador</title> 
+        <link rel="icon" href="resources/imagenes/favicon.ico">
+        <link rel ="stylesheet" href="resources/styles.css">
+        <script src="resource/calculo.js" defer></script>
+
+           
+            <!-- a significa anchor (ancla) -->
+        <a href="index.html">Inicio</a>
+        <a href="matem.html">Matematicas </a>
+        <a href="math.html">Calculo de área y precio</a>
+</header>
+  <h2>Calculadora de Azulejos</h2>
+
+  <label>Largo del piso (en metros):
+    <input type="number" id="largo" step="0.01">
+  </label>
+
+  <label>Ancho del piso (en metros):
+    <input type="number" id="ancho" step="0.01">
+  </label>
+
+  <label>Precio por unidad de azulejo (en pesos):
+    <input type="number" id="precio" step="0.01">
+  </label>
+
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultado"></div>
+        <img src="resources/imagenes/azulejorosa.jpg" alt="Descripción de la imagen" width="150">
+  <script>
+    function calcular() {
+      let largo = parseFloat(document.getElementById("largo").value);
+      let ancho = parseFloat(document.getElementById("ancho").value);
+      let precio = parseFloat(document.getElementById("precio").value);
+
+      if (isNaN(largo) || isNaN(ancho) || isNaN(precio)) {
+        alert("Por favor, ingresa todos los valores.");
+        return;
+      }
+
+      // Área en cm²
+      let areaSuperficie = (largo * 100) * (ancho * 100);
+
+      // Área de un azulejo de 25x25 cm
+      let areaAzulejo = 25 * 25;
+
+      // Cantidad de azulejos (redondeo hacia arriba)
+      let cantidadAzulejos = Math.ceil(areaSuperficie / areaAzulejo);
+
+      // Precio total
+      let precioTotal = cantidadAzulejos * precio;
+
+      // Mostrar en tabla
+      document.getElementById("resultado").innerHTML = `
+        <table>
+          <tr><th>Concepto</th><th>Valor</th></tr>
+          <tr><td>Superficie total</td><td>${areaSuperficie.toFixed(2)} cm²</td></tr>
+          <tr><td>Cantidad de azulejos</td><td>${cantidadAzulejos}</td></tr>
+          <tr><td>Precio total</td><td>$${precioTotal.toFixed(2)}</td></tr>
+        </table>
+      `;
+    }
+  </script>
+</body>
+<footer>   
+            <p>Elaborado por:</p>
+            <p>Valeria Aguilar & Leslie Noriega</p>
+        </footer>
+</html>
